@@ -1,0 +1,26 @@
+# game data and Japanese script text never go to git
+*.bin
+*.cue
+*.md5
+*.gdi
+*.raw
+*.iso
+*.chd
+work/source/
+work/output/
+work/translation/*/batches/
+work/translation/*/pages/
+work/translation/*/names/
+work/translation/*/names.json
+work/translation/*/strings.json
+work/translation/*/overrides.json
+work/translation/*/*.tsv
+!work/translation/*/public/
+tools/page_kana.json
+incoming/
+__pycache__/
+*.state
+work/emulator/
+work/playtests/
+tools/r.sh
+work/tmp_*/
