@@ -17,9 +17,7 @@ The parts that most need a player are listed under [Status](#status).
 
 ## Play it
 
-**No patch has been published yet.** The current version is 0.1.1. Until it is on the
-[releases page](https://github.com/retro-trans/World-Neverland-2-Plus/releases), you can [build it](#translate-it) from your own disc.
-It covers:
+**[Download version 0.8.0](https://github.com/retro-trans/World-Neverland-2-Plus/releases/latest)**, the first public release. It covers:
 
 - Dialogue, ceremonies, lessons, menus and items: 4,592 of 4,598 texts. The other six are leftovers in the program.
 - 427 sentences that the game used to put together from fragments, and 3,223 names.
@@ -34,10 +32,14 @@ The Dream Passport web browser on the disc stays in Japanese. Its online service
 
 | Platform | Edition | Required input | Patch |
 | --- | --- | --- | --- |
-| Dreamcast | Japan, T5303M V1.001 | Original disc as GDI or CUE, with all three tracks | `WN2Plus-English-0.1.1.dcp` (not published yet) |
+| Dreamcast | Japan, T5303M V1.001 | Original CUE with its three BIN tracks, or a GDI (**DCP** tab only) | [`WN2Plus-English-0.8.0.dcp`](https://github.com/retro-trans/World-Neverland-2-Plus/releases/download/v0.8.0/WN2Plus-English-0.8.0.dcp) |
 
-Once it is out: open [Retro Trans](https://github.com/retro-trans/retro-trans-tools/releases/latest), go to the **DCP** tab, choose your
-original disc, the `.dcp` file and a new folder, and patch. Your `.bin` tracks must match these values:
+**Automatic:** open [Retro Trans](https://github.com/retro-trans/retro-trans-tools/releases/latest), refresh the catalog and choose
+**Automatic**. Select your original CUE, choose GDI or CUE/BIN and a new folder, and patch. The app downloads the patch itself.
+
+**By hand:** download the `.dcp` file. In the **DCP** tab, choose your original disc, the file and a new folder, and patch.
+
+Patching needs 12 GB of free space for a short time. The `.bin` tracks of the CUE set must match these values:
 
 | Track | Size | SHA-256 |
 | --- | --- | --- |
@@ -45,8 +47,10 @@ original disc, the `.dcp` file and a new folder, and patch. Your `.bin` tracks m
 | 2 | 2,302,608 bytes | `2fbbf984d3efb08c39cf18f14fc20d5fb599e04b0292e5db83dae83519da44a5` |
 | 3 | 1,185,760,800 bytes | `6ff41033ec076990e410e9ac729b380ddf7530b2bfb7084d3e57e7b58e4d7a5b` |
 
-**Start the patched game from a cold boot.** Emulator save states from the Japanese disc keep the old program in memory. Saves made on a
-Visual Memory with the Japanese version have not been tested.
+**Start the patched game from a cold boot.** Emulator save states from the Japanese disc keep the old program in memory.
+
+**Saves from the Japanese version load.** Back up your Visual Memory first. The first time, the date and name in the load prompt look
+scrambled; saving again puts that right. A Japanese name shows in Latin letters. This was tried in Flycast with a save from the first day.
 
 Passwords now use Latin letters. [docs/passwords.md](docs/passwords.md) shows how to write over a password from the Japanese version. This
 has not been tried in the game yet.
@@ -78,7 +82,7 @@ py -3.11 tools/build.py                           # build the disc: work/output/
 py -3.11 tools/verify.py rebuilt                  # read the disc back and compare
 ```
 
-Without changes this gives the exact 0.1.1 disc. Its Track 3 has the SHA-256
+Without changes this gives the exact disc behind 0.8.0. Its Track 3 has the SHA-256
 `6a961662c338dec5b362dee0bcc33ee677f464ed994b01b60bec3270b0a353ab`. In the texts, `&a` starts a new line, `&0` to `&9` set the color and
 `%s` is filled in by the game, so keep them. [docs/build.md](docs/build.md) explains the rest.
 
@@ -109,7 +113,7 @@ py -3.11 -m pip install numpy pillow capstone
 
 The tools read the original tracks and never change them. The patched copy goes to `work/output`. On Linux or macOS, write `python3.11`
 in place of `py -3.11`; only Windows has been tried. The playtest tools also need the
-[headless Flycast fork](https://github.com/headless-emu/flycast/tree/headless), and `package.py` needs
+[headless Flycast fork](https://github.com/headless-emu/flycast/tree/headless), and `package.py` and `check_release.py` need
 [Retro Trans](https://github.com/retro-trans/retro-trans-tools). You do not need either of them to build.
 
 ## Do not sell this

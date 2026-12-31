@@ -9,7 +9,8 @@ Needs: the original disc as BIN/CUE in the project folder (Track 3 SHA-256 `6ff4
 | Build | `py -3.11 tools/build.py` → `work/output/WN2Plus-en.cue` (about 10 seconds) |
 | Compare with the source | `py -3.11 tools/verify.py baseline`, then `rebuilt` |
 | Other checks | `coverage.py`, `namecheck.py`, `bufcheck.py`, `images.py check`, `subs.py check`, `qa.py numbers|terms|negation|words|style` |
-| Patch | `py -3.11 tools/package.py 0.1.1 FOLDER` → `work/output/WN2Plus-English-0.1.1.dcp` (needs about 7 GB in FOLDER) |
+| Patch | `py -3.11 tools/package.py 0.8.0 FOLDER COMMIT` → `work/output/WN2Plus-English-0.8.0.dcp` and the release files in `FOLDER/ready` (a new folder with about 7 GB) |
+| Check the patch | `py -3.11 tools/check_release.py FOLDER auto-gdi`, then `auto-cue`, `manual-gdi` and `finish` |
 | Before a commit | `py -3.11 tools/strip_jp.py`, then `strip_jp.py check` |
 
 **From a fresh clone:** the working files in `work/translation/en/` are not in git. After extracting, `strip_jp.py restore` makes them from `public/`. If you edit `public/*.en.json`, run `strip_jp.py restore --force` to take the changes over. It replaces the working files, so do not mix it with edits in `batches/`.

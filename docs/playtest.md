@@ -1,6 +1,6 @@
-# Playtest report, 0.1.1
+# Playtest report, 0.8.0
 
-The table covers 0.1.0. The section after it covers what 0.1.1 added.
+The table covers 0.1.0. The section after it covers what 0.1.1 added. 0.8.0 has the same game content as 0.1.1.
 
 Run in headless Flycast without sound. This is about what was **seen in the game**; for translated text see `coverage.md`.
 
@@ -51,3 +51,10 @@ Places were reached with the test tools (jumping to a map, a day, or the end of 
 - Some staff credits stay on screen for only 2–3 seconds, as in the original, so their subtitles are quick.
 - The readings of some staff names are best guesses: opening pages 7–9 and the ending credits.
 - The mark ◎ before the year in the save list shows the state of the save and is original.
+
+## Added with 0.8.0
+
+Played on the GDI that Retro Trans Automatic rebuilt from the original disc.
+
+- Cold boot, new game, arrival at Tara Harbor, pause menu, save, cold boot and load.
+- A save made on the Japanese disc on day 1 loads. The load prompt shows its date scrambled, and the player's kana name shows in Latin letters. After overwriting the save in the English version, the prompt is correct. Older saves were not tried.

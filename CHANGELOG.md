@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.0 (2026-12-31)
+
+First public release. The game content is the same as in 0.1.1.
+
+- The patch now carries its own check values, so Retro Trans can confirm the finished disc.
+- Records for Retro Trans Automatic (`package.py`) and a test of every install route (`check_release.py`).
+- Checked: saves from the Japanese version load. The load prompt shows a scrambled date until you save again.
+- The repository alone is now enough to rebuild the disc (`strip_jp.py restore`).
+
 ## 0.1.1 (2026-12-31)
 
 Fixes from a second playtest, played from a cold boot through the first days and two Kork Cup matches.
